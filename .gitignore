@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+model/*.pth
+database/*.db
+*.ipynb
