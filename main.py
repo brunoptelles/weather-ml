@@ -6,13 +6,14 @@ from src.model import TempPredictor
 import sqlite3
 import torch
 
-data = get_weather(10)
+days = 20
+data = get_weather(days)
 create_db()
 insert_data(data["time"], data["temperature_2m"])
 
 
 data = get_temperatures()
-X, y = create_dataset(data, 24)
+X, y = create_dataset(data[0:int(len(data)/2)], 24)
 
 X = torch.tensor(X, dtype = torch.float32)
 y = torch.tensor(y, dtype = torch.float32)
